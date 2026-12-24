@@ -465,10 +465,12 @@ def vconverge(vcnvFile):
 	f.close()
 
 	# Save dictionary of converging params
-	dicthold = json.dumps(converge_dict)
-	cparams = open(os.path.join(dst_fold, 'Converged_Param_Dictionary.json'), 'w')
-	json.dump(dicthold, cparams)
-	cparams.close()
+	# Written as a plain JSON object. Versions before this change wrapped
+	# the object in a second layer of encoding (a single JSON string);
+	# readers that must handle old files should json.loads again when the
+	# first decode yields a str.
+	with open(os.path.join(dst_fold, 'Converged_Param_Dictionary.json'), 'w') as cparams:
+		json.dump(converge_dict, cparams)
 
 	for i in converge_dict:
 		for k in range(len(converge_dict[i])-1):
