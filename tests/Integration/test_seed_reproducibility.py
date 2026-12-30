@@ -23,7 +23,7 @@ def fdictRunInDirectory(sWorkingDir):
     finally:
         os.chdir(sOriginalCwd)
     with open(os.path.join(sWorkingDir, "Testing", "Converged_Param_Dictionary.json"), "r") as f:
-        return json.loads(json.load(f))
+        return json.load(f)
 
 
 @require_tools

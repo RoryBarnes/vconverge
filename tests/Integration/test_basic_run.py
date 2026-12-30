@@ -31,8 +31,8 @@ def test_basic_run_completes_and_writes_outputs(tmp_path, monkeypatch, sBasicTes
     sJsonPath = tmp_path / "Testing" / "Converged_Param_Dictionary.json"
     assert sJsonPath.exists()
     with open(sJsonPath, "r") as fileHandle:
-        sStored = json.load(fileHandle)
-    dictParsed = json.loads(sStored)
+        dictParsed = json.load(fileHandle)
+    assert isinstance(dictParsed, dict), "file must hold a JSON object, not a string"
     assert "planet,SurfWaterMass,final" in dictParsed
     assert "planet,OxygenMass,final" in dictParsed
     assert len(dictParsed["planet,SurfWaterMass,final"]) > 0
